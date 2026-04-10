@@ -6,4 +6,5 @@
     <string name="unknown_error">Unknown error</string>
     <string name="failed_to_load_detail">Failed to load detail</string>
     <string name="news">News</string>
+    <string name="kh_ng_c_k_t_qu">Không có kết quả</string>
 </resources>

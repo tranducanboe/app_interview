@@ -9,8 +9,11 @@ import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.example.app_test.R
 import com.example.app_test.databinding.FragmentNewsFeedBinding
-import com.google.android.material.navigation.NavigationBarView
+import com.example.app_test.ui.adapter.MainPagerAdapter
+import com.example.app_test.ui.common.SharedSearchManager
+import com.example.app_test.ui.state.NewsFeedUiState
 import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class NewsFeedFragment : Fragment() {
@@ -19,6 +22,9 @@ class NewsFeedFragment : Fragment() {
     private val binding get() = _binding!!
 
     private lateinit var pagerAdapter: MainPagerAdapter
+
+    @Inject
+    lateinit var sharedSearchManager: SharedSearchManager
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -32,7 +38,7 @@ class NewsFeedFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         setupViewPager()
-        setupToolbar()
+        setupSearchView()
         setupBottomNavigation()
     }
 
@@ -49,18 +55,17 @@ class NewsFeedFragment : Fragment() {
         })
     }
 
-    private fun setupToolbar() {
-        binding.toolbar.inflateMenu(R.menu.menu_news_feed)
-        binding.toolbar.setOnMenuItemClickListener { menuItem ->
-            when (menuItem.itemId) {
-                R.id.action_search -> {
-                    val searchView = menuItem.actionView as SearchView
-                    searchView.queryHint = getString(R.string.search_news)
-                    true
-                }
-                else -> false
+    private fun setupSearchView() {
+        binding.searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                return true
             }
-        }
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                sharedSearchManager.updateSearchQuery(newText ?: "")
+                return true
+            }
+        })
     }
 
     private fun setupBottomNavigation() {

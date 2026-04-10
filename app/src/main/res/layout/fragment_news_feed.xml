@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:background="#D0CFCF"
     android:layout_height="match_parent"
-    tools:context=".ui.main.NewsFeedFragment">
+    tools:context=".ui.main.fragment.NewsFeedFragment">
 
     <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
@@ -31,6 +31,15 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 app:title="@string/news" />
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/searchView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                app:iconifiedByDefault="true"
+                app:queryHint="@string/search_news"
+                app:searchIcon="@drawable/ic_search" />
 
         </LinearLayout>
 

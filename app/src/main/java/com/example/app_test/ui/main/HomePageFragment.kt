@@ -4,10 +4,9 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.appcompat.widget.SearchView
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.viewModels
+import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
@@ -16,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.app_test.R
 import com.example.app_test.databinding.PageHomeBinding
 import com.example.app_test.ui.adapter.NewsAdapter
+import com.example.app_test.ui.state.NewsFeedUiState
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -25,7 +25,7 @@ class HomePageFragment : Fragment() {
     private var _binding: PageHomeBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: NewsFeedViewModel by viewModels()
+    private val viewModel: NewsFeedViewModel by activityViewModels()
 
     private lateinit var adapter: NewsAdapter
 
@@ -88,7 +88,7 @@ class HomePageFragment : Fragment() {
                                 binding.progressBar.isVisible = false
                                 binding.recyclerView.isVisible = false
                                 binding.errorLayout.isVisible = true
-                                binding.tvError.text = "No results found"
+                                binding.tvError.text = getString(R.string.kh_ng_c_k_t_qu)
                             }
                             is NewsFeedUiState.Error -> {
                                 binding.progressBar.isVisible = false
