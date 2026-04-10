@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/newsFeedFragment">
+
+    <fragment
+        android:id="@+id/newsFeedFragment"
+        android:name="com.example.app_test.ui.main.NewsFeedFragment"
+        android:label="News Feed"
+        tools:layout="@layout/fragment_news_feed">
+
+        <action
+            android:id="@+id/action_newsFeedFragment_to_detailFragment"
+            app:destination="@id/detailFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/homePageFragment"
+        android:name="com.example.app_test.ui.main.HomePageFragment"
+        android:label="Home"
+        tools:layout="@layout/page_home" />
+
+    <fragment
+        android:id="@+id/personFragment"
+        android:name="com.example.app_test.ui.main.PersonFragment"
+        android:label="Person"
+        tools:layout="@layout/page_person" />
+
+    <fragment
+        android:id="@+id/detailFragment"
+        android:name="com.example.app_test.ui.detail.DetailFragment"
+        android:label="Detail"
+        tools:layout="@layout/fragment_detail">
+
+        <argument
+            android:name="documentId"
+            app:argType="string" />
+
+        <argument
+            android:name="title"
+            app:argType="string"
+            app:nullable="true"
+            android:defaultValue="" />
+
+    </fragment>
+
+</navigation>

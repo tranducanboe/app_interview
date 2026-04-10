@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">News App</string>
+    <string name="detail">Detail</string>
+    <string name="search_news">Search news...</string>
+    <string name="unknown_error">Unknown error</string>
+    <string name="failed_to_load_detail">Failed to load detail</string>
+    <string name="news">News</string>
+</resources>
