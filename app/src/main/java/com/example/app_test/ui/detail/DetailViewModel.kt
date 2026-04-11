@@ -2,7 +2,6 @@ package com.example.app_test.ui.detail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.app_test.R
 import com.example.app_test.data.model.DetailResponse
 import com.example.app_test.data.repository.NewsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel

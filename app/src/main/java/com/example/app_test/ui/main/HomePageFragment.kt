@@ -16,6 +16,7 @@ import com.example.app_test.R
 import com.example.app_test.databinding.PageHomeBinding
 import com.example.app_test.ui.adapter.NewsAdapter
 import com.example.app_test.ui.state.NewsFeedUiState
+import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -88,13 +89,31 @@ class HomePageFragment : Fragment() {
                                 binding.progressBar.isVisible = false
                                 binding.recyclerView.isVisible = false
                                 binding.errorLayout.isVisible = true
-                                binding.tvError.text = getString(R.string.kh_ng_c_k_t_qu)
+                                binding.tvError.text = getString(R.string.khong_co_ket_qua)
                             }
                             is NewsFeedUiState.Error -> {
                                 binding.progressBar.isVisible = false
-                                binding.recyclerView.isVisible = false
-                                binding.errorLayout.isVisible = true
-                                binding.tvError.text = state.message
+                                if (state.cachedNews.isNotEmpty()) {
+                                    // Có cache: hiển thị data cũ + snackbar báo lỗi mạng
+                                    binding.recyclerView.isVisible = true
+                                    binding.errorLayout.isVisible = false
+                                    adapter.submitList(state.cachedNews)
+
+                                    if (state.isNetworkError) {
+                                        Snackbar.make(
+                                            binding.root,
+                                            getString(R.string.khong_co_ket_noi_mang),
+                                            Snackbar.LENGTH_INDEFINITE
+                                        ).setAction(getString(R.string.thu_lai)) {
+                                            viewModel.refreshNews()
+                                        }.show()
+                                    }
+                                } else {
+                                    // Không có cache: hiển thị error
+                                    binding.recyclerView.isVisible = false
+                                    binding.errorLayout.isVisible = true
+                                    binding.tvError.text = state.message
+                                }
                             }
                         }
                     }

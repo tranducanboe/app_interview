@@ -11,7 +11,6 @@ import com.example.app_test.R
 import com.example.app_test.databinding.FragmentNewsFeedBinding
 import com.example.app_test.ui.adapter.MainPagerAdapter
 import com.example.app_test.ui.common.SharedSearchManager
-import com.example.app_test.ui.state.NewsFeedUiState
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 

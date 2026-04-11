@@ -13,10 +13,8 @@ import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import coil.load
 import com.example.app_test.R
-import com.example.app_test.data.model.DetailResponse
 import com.example.app_test.data.model.Markup
 import com.example.app_test.data.model.Section
-import com.example.app_test.data.model.SectionContent
 import com.example.app_test.databinding.ItemDetailImageBinding
 import com.example.app_test.databinding.ItemDetailTextBinding
 import com.example.app_test.databinding.ItemDetailVideoBinding
